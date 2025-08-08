@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Sidebar Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    /* 햄버거 버튼 */
+    .hamburger {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      height: 4px;
+      background-color: #333;
+      border-radius: 2px;
+    }
+
+    /* 사이드바 */
+    .sidebar {
+      width: 250px;
+      background-color: #f4f4f4;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: -250px;
+      transition: left 0.3s ease;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+      z-index: 1000;
+      padding-top: 60px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      padding: 15px 20px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* 오버레이 */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 999;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* 콘텐츠 영역 */
+    .content {
+      flex: 1;
+      margin-left: 0;
+      padding: 20px;
+      transition: margin-left 0.3s ease;
+    }
+
+    /* 메뉴가 열린 상태 */
+    .sidebar.open {
+      left: 0;
+    }
+
+    /* 데스크탑 뷰: 768px 이상 */
+    @media (min-width: 768px) {
+      .hamburger {
+        display: none;
+      }
+
+      .sidebar {
+        left: 0 !important;
+        position: relative;
+        box-shadow: none;
+      }
+
+      .overlay {
+        display: none !important;
+      }
+
+      .content {
+        margin-left: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 햄버거 버튼 (모바일 전용) -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- 오버레이 (모바일 전용) -->
+  <div class="overlay" id="overlay"></div>
+
+  <div class="container">
+    <!-- 사이드바 메뉴 -->
+    <nav class="sidebar" id="sidebar">
+      <ul>
+        <li>홈</li>
+        <li>서비스</li>
+        <li>소개</li>
+        <li>연락처</li>
+      </ul>
+    </nav>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="content">
+      <h1>환영합니다!</h1>
+      <p>이것은 반응형 사이드바 웹입니다. Flutter WebView 안에서 잘 작동합니다.</p>
+    </main>
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    function toggleSidebar() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('show');
+    }
+
+    hamburger.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+  </script>
+</body>
+</html>
